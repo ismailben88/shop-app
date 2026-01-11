@@ -1,0 +1,1 @@
+export const CartSelctor = (state) => state.cart;

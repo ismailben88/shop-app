@@ -67,6 +67,16 @@ import suit6 from "../images/suit6.jpg";
 import suit7 from "../images/suit7.jpg";
 import suit8 from "../images/suit8.jpg";
 
+export const settings = {
+  dots: false,
+  infinite: true,
+  speed: 500,
+  slidesToShow: 1,
+  slidesToScroll: 1,
+  autoplay: true,
+  autoplaySpeed: 2000,
+};
+
 export const sliderData = [
   {
     id: "0",

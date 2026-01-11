@@ -1,9 +1,18 @@
-import React from 'react'
+import React from "react";
+import { Header } from "../components/Header/Header";
+import Hero from "../components/Hero/Hero";
+
+import Products from "../components/ProduvtSection/Products";
+
+
 
 function Home() {
   return (
-    <div>Home</div>
-  )
+    <>
+      <Hero /> 
+    <Products/>
+    </>
+  );
 }
 
-export default Home
+export default Home;
