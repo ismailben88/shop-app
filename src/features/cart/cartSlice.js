@@ -10,12 +10,20 @@ const CartSlice = createSlice({
             }
     },
     deleteProduct: (state, action) => {
-      state.slice(action.payload.id, 1);
+       return state.filter((product) => product.id != action.payload.id);
     },
     resetCart: () => {
       return intialState;
     },
-  },
+    incQuantity: (state,action) => {
+      state.find(pr => pr.id == action.payload.id).quantity++;
+    },
+    dincQuantity: (state, action) => { 
+      const pr =  state.find(pr => pr.id == action.payload.id)
+    pr.quantity--;
+      if (pr.quantity < 1) state.quantity = 1;
+    },
+  }, 
 });
-export const { addProduct, deleteProduct, resetCart } = CartSlice.actions;
+export const { addProduct, deleteProduct, resetCart,incQuantity ,dincQuantity } = CartSlice.actions;
 export default CartSlice.reducer;

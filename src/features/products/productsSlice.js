@@ -1,38 +1,52 @@
-import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import { fetchProductsAPI } from "../../api/ProductApi";
+import {  createSlice } from "@reduxjs/toolkit";
 
-export const fetchProduct = createAsyncThunk(
-    "product/fetchProduct" ,
-   async () => {
-        const repnece = await fetchProductsAPI(); 
-        return repnece; 
-    } 
-) 
-const instialstate = {
-    isloding: true, 
-    products: [], 
-    error : null , 
-}
+import { storeData } from "../../assets/data/dummyData";
+
+
+
  const ProductSlice = createSlice(
     {
         name: "product",  
 
-        initialState: instialstate, 
-        reducers: {},
-        extraReducers: (builder) => {
-            
-            builder.addCase(fetchProduct.pending, (state) => {
-                state.isloding = true; 
-            }).addCase(fetchProduct.fulfilled, (state, action) => {
-                state.isloding = false; 
-                state.products = action.payload; 
-            }) 
-                .addCase(fetchProduct.rejected, (state, action) => {
-                    state.isloding = false; 
-                    state.error = action.error.message; 
-            })
-        }
+        initialState: storeData, 
+         reducers: {
+             filterProduct: (state, action) => {  
+                 state = storeData;
+                    return state.filter(p => p.type ===action.payload.filter) 
+             }, 
+             filterByGender: (state, action) => {
+                  return state.filter(p=>p.gender===action.payload.gender)
+             },  
+             sortByPrice: (state) => {
+                 return state.sort((a,b)=>b.price -a.price)
+             }, 
+             filterbyColor  :  (state, action) => {
+                 return state.filter(
+                     p =>p.color.find(c=>c===action.payload.color)
+                      
+                  )
+             }, 
+             filterBySize: (state, action) => {
+                 return state.filter( 
+                   p=>p.size.find(s=>s===action.payload.size) 
+                )
+             }, 
+             resetProduct: () => {
+                 return storeData
+             }
+      
+             
+             
+        },
+       
         
     }
-) 
+)  
+export const { filterProduct,
+    filterByGender,
+    sortByPrice,
+    filterbyColor,
+    filterBySize, 
+    resetProduct
+} = ProductSlice.actions 
 export default  ProductSlice.reducer

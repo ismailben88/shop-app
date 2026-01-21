@@ -10,7 +10,8 @@ export const CardColumn = styled.div`
   flex-direction: column; 
   align-items: center;
   position: relative;
-height: auto;
+height: auto; 
+cursor: pointer;
 `; ;  
 export const ProductImg = styled.img`
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); 
@@ -29,7 +30,8 @@ export const Productinfo = styled.div`
   width: 100%;
   display: flex;
   justify-content: space-between;
-  font-size: 1.1rem;
+  font-size: 1.1rem; 
+  margin-top: 10px;
   font-weight: 600;
 `;  
 export const ProductColor = styled.div`
@@ -53,11 +55,3 @@ opacity: 0.7;
 export const ButtonAdd = styled(button)`  
 margin-top: 20px;
 ` 
-export const IconFavorie = styled.div` 
-position: absolute; 
-font-size: 2rem; 
-color: red;
-right: 30px;
-cursor: pointer;
-top: 30px;
-` ;

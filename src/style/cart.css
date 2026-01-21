@@ -1,0 +1,36 @@
+.icon-quentity{
+    cursor: pointer; 
+    margin: 0 5px ;
+} 
+.reset{
+    background-color: red; 
+    width: 120px; 
+    border: none; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.1rem; 
+    font-weight: 600; 
+    letter-spacing: 0.5px;
+    border-radius: 8px; 
+    margin: auto;  
+    padding:  10px  ; 
+    cursor: pointer;
+    margin-top: 10px ;
+
+} 
+.buy{
+    margin: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    background:none; 
+    width: 120px; 
+    height: 35px;
+    border-radius: 8px; 
+    font-size: 1.1rem;
+    font-weight: 700; 
+    line-height: 0.5px; 
+    cursor: pointer;
+    border: solid black 2px;
+}

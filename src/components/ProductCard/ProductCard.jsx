@@ -1,55 +1,32 @@
-import React, {useState } from 'react'
-import { ButtonAdd, CardColumn, Color, IconFavorie, ProductColor, ProductDiscrption, ProductImg, Productinfo, ProductSize, Producttitle, Size } from './ProductCardStyle'
-import { MdFavorite } from "react-icons/md";
-import { MdFavoriteBorder } from "react-icons/md";
-import { useDispatch } from 'react-redux';
-import { addProduct } from '../../features/cart/cartSlice';
-import { addFavorite, deleteToFavorite } from '../../features/Favorite/FavoriteSlice';
+import React from 'react'
+import { ButtonAdd, CardColumn, Color,  ProductColor, ProductDiscrption, ProductImg, Productinfo, ProductSize, Producttitle, Size } from './ProductCardStyle'
+import {  useSelector } from 'react-redux';
+import { FavoriteSelector } from '../../features/Favorite/FavoriteSelector';
+import { Link, useNavigate } from 'react-router-dom';
 function ProductCard({product}) { 
-  const [favorite, setFavorite] = useState(false); 
+     
+  const Favorite = useSelector(FavoriteSelector) 
+  const navigate = useNavigate()
 
-  const dispatch = useDispatch(); 
   return (
-    <CardColumn>
-      <IconFavorie onClick={() => { 
-        const newValue = !favorite;
-        setFavorite(newValue)
-        console.log(newValue) 
-    
-      if (newValue) {
-        dispatch(addFavorite({ favoriteProduct: product }));
-      } else {
-        dispatch(deleteToFavorite({ id: product.id }));
-      }
-
-
-      }}>
-        {" "}
-        {!favorite ? <MdFavoriteBorder /> : <MdFavorite />}
-      </IconFavorie>
+    <CardColumn onClick={() => navigate(`/products/${product.id}`)}>
+  
       <ProductImg src={product.img} />
       <Producttitle>{product.name}</Producttitle>
       <ProductDiscrption>{product.text}</ProductDiscrption>
       <Productinfo>
         <ProductSize>
-          Size left:<Size>{product.size[0]}</Size>{" "}
+
+            {product.price } $
+        
         </ProductSize>
         <ProductColor>
-          Color:
-          <Color $color={product.color[0]} />
+          Color :
+            {product.color.map((c, i) => <Color key={i} $color={c} />)}
+        
         </ProductColor>
       </Productinfo>
-      <ButtonAdd
-        onClick={() =>
-          dispatch(
-            addProduct({
-              ProductInfo:product
-            })
-          )
-        }
-      >
-        Add To Cart
-      </ButtonAdd>
+     
     </CardColumn>
   );
 }

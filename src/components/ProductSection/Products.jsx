@@ -14,7 +14,8 @@ function Products() {
             return(
               <ProductCard
               key={index} 
-              product={product}
+                product={product} 
+                solde={true} 
               /> 
             )
           })

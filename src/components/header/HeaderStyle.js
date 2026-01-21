@@ -1,10 +1,12 @@
 import styled from "styled-components";
 import { Section } from "../../GlobalStyle";
 import { Link } from "react-router-dom";
+import { HashLink } from "react-router-hash-link";
 
 
 export const HeaderSection = styled(Section)` 
-display: flex; 
+display: flex;  
+
 justify-content: space-between; 
 align-items: center; 
 position: fixed;
@@ -16,7 +18,16 @@ width: 90%;
 margin: auto; 
 color: white;
 background: none;
-` ; 
+` ;  
+export const HeaderContainer = styled.div` 
+background-color: black; 
+position: fixed; 
+top: 0;
+z-index: 2000; 
+height: 70px;
+background-color: black;
+width: 100%;
+`;
 export const HeaderLogo = styled.div`
 ` ;   
 export const Logo = styled(Link)`  
@@ -44,21 +55,21 @@ color: white;
     color: blue;
     opacity: 0.7;
 }
-` ;  
-export const SearchProduct = styled.div`
+` ;   
+export const AboutLink = styled(HashLink)` 
+text-decoration: none;
+font-size: 1.2rem; 
+font-weight: 600; 
+letter-spacing: 0.8px; 
+cursor: pointer; 
+transition: all 0.6s ease-in; 
+color: white;
 
-` 
-export const InputSearch = styled.input`
-height: 30px; 
-width: 250px;
-border-radius: 8px; 
-font-size: 1rem;
-border: none;
-padding: 0 10px ;
-display:${({ $visibility }) => !$visibility ? "none":"block"}; 
-
-
-` ;  
+&:hover{
+    color: blue;
+    opacity: 0.7;
+}
+`;
 
 export const AcountInfo = styled.div` 
 display: flex;
